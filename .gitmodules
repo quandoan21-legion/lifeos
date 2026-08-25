@@ -1,0 +1,6 @@
+[submodule "obsidian/plugins-src/obsidian-gym-tracker"]
+	path = obsidian/plugins-src/obsidian-gym-tracker
+	url = https://github.com/quandoan21-legion/obsidian-gym-tracker.git
+[submodule "obsidian/plugins-src/obsidian-habit-tracker"]
+	path = obsidian/plugins-src/obsidian-habit-tracker
+	url = https://github.com/quandoan21-legion/obsidian-habit-tracker.git
