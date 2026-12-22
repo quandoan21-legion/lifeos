@@ -1,25 +1,37 @@
-# Handoff
+# Handoff — LifeVault demo
 
-## P0–P4 complete
+## Current objective
 
-Read-only inventory, isolated Python six-criterion API, guarded real qwen3:1.7b cache, responsive Gym sandbox, offline HTML, service template and privacy tests are complete. Details: `docs/EVALUATION_AND_PLAN.md` and `docs/SECURITY_AND_TESTS.md`.
+Match the hosted `lifevault-demo` to the installed Obsidian Personal Vault plugin across all six tabs. Public DNS work is explicitly deferred by the user. The public web app remains isolated from the raw vault and uses anonymized or synthetic fixtures only.
 
-## Approved deployment completed
+## Completed in this pass
 
-The user approved enabling the new service and Funnel. `lifevault-demo.service` is enabled on homelab, `/health` passes, and Tailscale Funnel points only at loopback port 8765. `ENABLE_LIVE_LLM=false`. Existing private services and ACL were not changed. The URL works inside the tailnet. Exact status and stop commands: `docs/DEPLOYMENT_STATUS.md`.
+- Inspected the installed plugin visually and its appearance files read-only. Captured Today, Gym detail, Reading, Chess, Knowledge, and Configure reference screenshots under `/tmp/lifevault-obsidian-*.png`.
+- Reworked the web layout: Personal Vault branding; Gym session detail with front/back muscle coverage diagram and live set counts; Today level/XP, rest-day hero, week strip, weekly quest; Reading and Chess striped hero, four metrics and activity heatmap; Knowledge category cards, search and tags; Configure setup rows and demo-only preview.
+- The Gym Back scenario now opens the back view by default. The figure uses an independently drawn SVG and public fixture counts; no upstream plugin code or private artwork was copied.
+- Added synthetic module fixture values in `demo_data/modules.json` and rebuilt `dist/lifevault-showcase.html` (159,227 bytes).
+- Verified with `python -m unittest discover -s lifevault-demo/tests -q` (8 tests), `node lifevault-demo/tests/browser_smoke.cjs` (six tabs and controls, no console errors), `node lifevault-demo/tests/check_mirror.cjs`, and `python lifevault-demo/tests/audit_public.py` (privacy checks pass). Viewed desktop and 390px mobile screenshots in Firefox.
 
-## Full Personal Vault demo completed
+## Deployment and verification
 
-The user requested the complete Personal Vault interface. The site now has Today, Gym, Reading, Chess, Knowledge and Configure tabs, with synthetic fixtures outside Gym. Browser smoke clicks all tabs and controls, Gym API changes, and the offline HTML without console errors. This web recreation does not serve the raw Obsidian vault.
+- Synced only `lifevault-demo/` to homelab and restarted only the user `lifevault-demo.service`. It is active, `/health` returns `{"status":"ok","live_llm":false}`, and the process used 11.2 MB RSS after restart.
+- Remote hashes match the local `index.html`, `app.css`, `app.js`, module fixture and offline HTML. HTTP response contains the new Personal Vault, muscle coverage, weekly quest, Reading and Configure sections.
+- UI work was committed as `feat(demo): mirror Personal Vault tab layouts`. The unrelated untracked `obsidian/gym-evaluation/` directory was not included.
+- Public DNS remains deferred at the user's request. Tailnet access is available through the previously configured Funnel URL; public reachability is not established.
 
-## Outstanding external blocker
+## Still to do
 
-Public Google and Cloudflare DNS return `NXDOMAIN` for the Funnel hostname more than 10 minutes after activation. Tailscale reports an ongoing Funnel incident. Do not claim public reachability or submit the URL to HR yet. The service and Funnel configuration are left running so DNS can provision when Tailscale recovers.
+1. Review the site visually with the user and refine any tab or interaction they identify. Current implementation mirrors the plugin layout but uses only public fixtures; it is not a hosted Obsidian process.
+2. If the user resumes public link work later, verify public DNS and external HTTPS from outside Tailscale before submitting the URL. Do not infer public access from a tailnet test.
+3. Keep `ENABLE_LIVE_LLM=false` until a separate load test and explicit decision to enable live generation.
 
-## Next
+## Operational constraints
 
-1. Poll public DNS; when it resolves, test HTTPS from outside the tailnet and click the six tabs.
-2. If `NXDOMAIN` persists, pursue Tailscale support or an approved alternate public HTTPS route; do not alter private ACLs or services.
-3. Keep the offline HTML as the application backup; leave live LLM disabled until a separate load test.
+- `ENABLE_LIVE_LLM=false` remains in effect. The Gym evaluation calls the Python API and shows guarded cached Qwen wording.
+- The user asked to ignore DNS for now. Do not spend time on Funnel or public DNS until asked again.
+- Current laptop dev server was started on port 8765 for browser checks; Firefox BiDi on port 9222. These are temporary and need not persist.
+- If SSH asks for a password, use an interactive tty and `write_stdin`; never put the password in command text or logs.
 
-Resume: `cd /home/quandoan/lifeos && cat lifevault-demo/HANDOFF.md`
+## Resume
+
+`cd /home/quandoan/lifeos && cat lifevault-demo/HANDOFF.md && git status --short`

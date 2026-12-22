@@ -4,24 +4,255 @@
     "daily_target_min": 20,
     "today_min": 15,
     "books": [
-      {"title": "Deep Work", "author": "Cal Newport", "progress_pct": 58, "minutes": 240},
-      {"title": "The Pragmatic Programmer", "author": "Andrew Hunt & David Thomas", "progress_pct": 34, "minutes": 135},
-      {"title": "Thinking in Systems", "author": "Donella H. Meadows", "progress_pct": 17, "minutes": 68}
+      {
+        "title": "Deep Work",
+        "author": "Cal Newport",
+        "progress_pct": 58,
+        "minutes": 240
+      },
+      {
+        "title": "The Pragmatic Programmer",
+        "author": "Andrew Hunt & David Thomas",
+        "progress_pct": 34,
+        "minutes": 135
+      },
+      {
+        "title": "Thinking in Systems",
+        "author": "Donella H. Meadows",
+        "progress_pct": 17,
+        "minutes": 68
+      }
+    ],
+    "week_min": 85,
+    "month_min": 240,
+    "all_min": 920,
+    "activity": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      2,
+      3,
+      1,
+      0,
+      1,
+      0,
+      2,
+      1,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0,
+      2,
+      3,
+      1,
+      2,
+      0
     ]
   },
   "chess": {
     "openings": [
-      {"name": "Italian Game", "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4", "idea": "Develop quickly and contest the center.", "focus": ["e4", "f3", "c4"]},
-      {"name": "Queen's Gambit", "moves": "1. d4 d5 2. c4", "idea": "Challenge the center with the c-pawn.", "focus": ["d4", "c4", "d5"]},
-      {"name": "Caro-Kann Defense", "moves": "1. e4 c6 2. d4 d5", "idea": "Prepare a stable central pawn break.", "focus": ["c6", "d5", "e4"]}
+      {
+        "name": "Italian Game",
+        "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4",
+        "idea": "Develop quickly and contest the center.",
+        "focus": [
+          "e4",
+          "f3",
+          "c4"
+        ]
+      },
+      {
+        "name": "Queen's Gambit",
+        "moves": "1. d4 d5 2. c4",
+        "idea": "Challenge the center with the c-pawn.",
+        "focus": [
+          "d4",
+          "c4",
+          "d5"
+        ]
+      },
+      {
+        "name": "Caro-Kann Defense",
+        "moves": "1. e4 c6 2. d4 d5",
+        "idea": "Prepare a stable central pawn break.",
+        "focus": [
+          "c6",
+          "d5",
+          "e4"
+        ]
+      }
+    ],
+    "win_rate": 60,
+    "today_games": 1,
+    "week_games": 3,
+    "month_games": 12,
+    "activity": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
     ]
   },
   "knowledge": {
     "notes": [
-      {"id": "progression", "title": "Progressive overload", "area": "Training", "summary": "Compare repeatable sets before changing load. A new exercise or different set position weakens the comparison.", "links": ["rest", "feedback"]},
-      {"id": "rest", "title": "Rest interval", "area": "Training", "summary": "Record the rest interval alongside rep changes before attributing a lower set to reduced capacity.", "links": ["progression"]},
-      {"id": "reading", "title": "Reading streak", "area": "Reading", "summary": "A small daily reading action can be tracked separately from total pages or minutes.", "links": ["feedback"]},
-      {"id": "feedback", "title": "Feedback loop", "area": "Product", "summary": "Capture an action, observe the outcome, and revise the next action using the evidence available.", "links": ["progression", "reading"]}
+      {
+        "id": "progression",
+        "title": "Progressive overload",
+        "area": "Training",
+        "summary": "Compare repeatable sets before changing load. A new exercise or different set position weakens the comparison.",
+        "links": [
+          "rest",
+          "feedback"
+        ],
+        "bucket": "Resources",
+        "tags": [
+          "training",
+          "progression"
+        ]
+      },
+      {
+        "id": "rest",
+        "title": "Rest interval",
+        "area": "Training",
+        "summary": "Record the rest interval alongside rep changes before attributing a lower set to reduced capacity.",
+        "links": [
+          "progression"
+        ],
+        "bucket": "Resources",
+        "tags": [
+          "training",
+          "recovery"
+        ]
+      },
+      {
+        "id": "reading",
+        "title": "Reading streak",
+        "area": "Reading",
+        "summary": "A small daily reading action can be tracked separately from total pages or minutes.",
+        "links": [
+          "feedback"
+        ],
+        "bucket": "Projects",
+        "tags": [
+          "reading",
+          "habit"
+        ]
+      },
+      {
+        "id": "feedback",
+        "title": "Feedback loop",
+        "area": "Product",
+        "summary": "Capture an action, observe the outcome, and revise the next action using the evidence available.",
+        "links": [
+          "progression",
+          "reading"
+        ],
+        "bucket": "Areas",
+        "tags": [
+          "product",
+          "feedback"
+        ]
+      }
+    ]
+  },
+  "today": {
+    "level": 3,
+    "xp": 180,
+    "xp_target": 250,
+    "day": "Wednesday",
+    "date": "23 Dec · sample week",
+    "day_type": "Rest day",
+    "next_day": "Legs on Thursday",
+    "streak": 2,
+    "weekly_done": 2,
+    "weekly_target": 5,
+    "weekly_reps": 220,
+    "weekly_reps_target": 600,
+    "sessions_total": 14,
+    "last_session": "22 Dec",
+    "last_sets": 21,
+    "week_days": [
+      {
+        "name": "M",
+        "day": "Chest",
+        "state": "done"
+      },
+      {
+        "name": "T",
+        "day": "Back",
+        "state": "done"
+      },
+      {
+        "name": "W",
+        "day": "Rest",
+        "state": "rest"
+      },
+      {
+        "name": "T",
+        "day": "Legs",
+        "state": "upcoming"
+      },
+      {
+        "name": "F",
+        "day": "Shoulders",
+        "state": "upcoming"
+      },
+      {
+        "name": "S",
+        "day": "Rest",
+        "state": "rest"
+      },
+      {
+        "name": "S",
+        "day": "Arms",
+        "state": "upcoming"
+      }
     ]
   }
 }
