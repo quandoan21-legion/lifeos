@@ -1,6 +1,6 @@
 {
   "source": "qwen3:1.7b on local CPU Ollama, verified against Python",
-  "generated_at": "2026-12-22T15:18:43.532034+00:00",
+  "generated_at": "2026-12-22T15:25:48.918763+00:00",
   "items": [
     {
       "id": "regularity",
@@ -20,7 +20,7 @@
     },
     {
       "id": "volume",
-      "text": "Compare with multiple same-day sessions before changing set count, noting 21 performed sets and 8751 kg-reps recorded, no personal baseline provided for volume judgment."
+      "text": "Compare set counts with multiple same-day sessions before changing set count, noting 21 performed sets and 6210 kg-reps recorded."
     },
     {
       "id": "selection",

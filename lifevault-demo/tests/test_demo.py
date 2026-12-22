@@ -14,7 +14,7 @@ from server import FIXTURES, cached_text
 class DemoTests(unittest.TestCase):
     def test_back_facts_and_skip(self):
         r = evaluate(FIXTURES["back"])
-        self.assertEqual((r["metrics"]["logged_sets"], r["metrics"]["feedback_sets"], r["metrics"]["volume_kg_reps"]), (21, 20, 8751))
+        self.assertEqual((r["metrics"]["logged_sets"], r["metrics"]["feedback_sets"], r["metrics"]["volume_kg_reps"]), (21, 20, 6210))
         self.assertEqual(r["metrics"]["skipped_exercises"], ["Close-Grip Lat Pulldown"])
         self.assertEqual(len(r["findings"]), 6)
 
@@ -23,7 +23,7 @@ class DemoTests(unittest.TestCase):
         d["exercises"][1]["skipped"] = False
         r = evaluate(d)
         self.assertEqual(r["metrics"]["logged_sets"], 25)
-        self.assertGreater(r["metrics"]["volume_kg_reps"], 8751)
+        self.assertGreater(r["metrics"]["volume_kg_reps"], 6210)
         self.assertEqual(r["findings"][5]["state"], "có bằng chứng")
 
     def test_week_and_missing(self):

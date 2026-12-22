@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import threading
 import time
 import urllib.error
@@ -14,7 +15,7 @@ from guardrail import verify_items
 from rules import evaluate
 
 ROOT = Path(__file__).resolve().parent
-FIXTURES = {p.stem: json.loads(p.read_text()) for p in (ROOT / "demo_data").glob("*.json")}
+FIXTURES = {name: json.loads((ROOT / "demo_data" / f"{name}.json").read_text()) for name in ("back", "missed-week", "missing")}
 LIVE = os.getenv("ENABLE_LIVE_LLM", "false").lower() == "true"
 LOCK = threading.BoundedSemaphore(1)
 LAST_CALL: dict[str, float] = {}
@@ -123,6 +124,37 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(400, {"error": str(error)[:100]})
 
 
+class LimitedHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 16
+
+    def __init__(self, *args, **kwargs):
+        self.slots = threading.BoundedSemaphore(8)
+        super().__init__(*args, **kwargs)
+
+    def get_request(self):
+        sock, address = super().get_request()
+        sock.settimeout(5)
+        return sock, address
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            request.close()
+            return
+        super().process_request(request, client_address)
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+
 if __name__ == "__main__":
+    if "--dry-run" in sys.argv:
+        for name, fixture in FIXTURES.items():
+            result = evaluate(fixture)
+            print(name, result["metrics"]["logged_sets"], "sets", len(result["findings"]), "findings")
+        print("No port opened and no model called")
+        raise SystemExit(0)
     port = int(os.getenv("PORT", "8765"))
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    LimitedHTTPServer(("127.0.0.1", port), Handler).serve_forever()

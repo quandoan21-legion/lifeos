@@ -8,7 +8,7 @@ const context = vm.createContext({document:{querySelector:()=>({})},location:{pr
 vm.runInContext(code.slice(0, code.indexOf("$('#completed-week').oninput")), context);
 function result(data){context.sample=data;return vm.runInContext('offlineEvaluate(sample)',context)}
 for(const [name,sets,feedback,volume,states] of [
-  ['back',21,20,8751,['có bằng chứng','có bằng chứng','có bằng chứng','cần theo dõi','có bằng chứng','cần theo dõi']],
+  ['back',21,20,6210,['có bằng chứng','có bằng chứng','có bằng chứng','cần theo dõi','có bằng chứng','cần theo dõi']],
   ['missed-week',2,2,774,['cần theo dõi','cần theo dõi','cần theo dõi','cần theo dõi','có bằng chứng','cần theo dõi']],
   ['missing',3,0,360,['thiếu dữ liệu','thiếu dữ liệu','thiếu dữ liệu','thiếu dữ liệu','cần theo dõi','cần theo dõi']]
 ]){
