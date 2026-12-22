@@ -1,6 +1,6 @@
 # LifeVault demo deployment (approval required)
 
-The server reads only its three `demo_data/` JSON fixtures. It binds `127.0.0.1:8765`; Ollama stays on loopback. No router port, Wallabag ACL, Pi-hole, Syncthing, Kindle timer, or existing Ollama unit is changed. The steps below have **not** been executed as part of preparation.
+The server reads only its three `demo_data/` JSON fixtures. It binds `127.0.0.1:8765`; Ollama stays on loopback. No router port, Wallabag ACL, Pi-hole, Syncthing, Kindle timer, or existing Ollama unit is changed. The service and Funnel were activated after user approval; see `../docs/DEPLOYMENT_STATUS.md` for current reachability. The commands below document the setup and controls.
 
 ## Stage the isolated project
 

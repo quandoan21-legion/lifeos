@@ -1,0 +1,27 @@
+{
+  "origin": "Synthetic navigation fixtures; not synced from a personal vault",
+  "reading": {
+    "daily_target_min": 20,
+    "today_min": 15,
+    "books": [
+      {"title": "Deep Work", "author": "Cal Newport", "progress_pct": 58, "minutes": 240},
+      {"title": "The Pragmatic Programmer", "author": "Andrew Hunt & David Thomas", "progress_pct": 34, "minutes": 135},
+      {"title": "Thinking in Systems", "author": "Donella H. Meadows", "progress_pct": 17, "minutes": 68}
+    ]
+  },
+  "chess": {
+    "openings": [
+      {"name": "Italian Game", "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4", "idea": "Develop quickly and contest the center.", "focus": ["e4", "f3", "c4"]},
+      {"name": "Queen's Gambit", "moves": "1. d4 d5 2. c4", "idea": "Challenge the center with the c-pawn.", "focus": ["d4", "c4", "d5"]},
+      {"name": "Caro-Kann Defense", "moves": "1. e4 c6 2. d4 d5", "idea": "Prepare a stable central pawn break.", "focus": ["c6", "d5", "e4"]}
+    ]
+  },
+  "knowledge": {
+    "notes": [
+      {"id": "progression", "title": "Progressive overload", "area": "Training", "summary": "Compare repeatable sets before changing load. A new exercise or different set position weakens the comparison.", "links": ["rest", "feedback"]},
+      {"id": "rest", "title": "Rest interval", "area": "Training", "summary": "Record the rest interval alongside rep changes before attributing a lower set to reduced capacity.", "links": ["progression"]},
+      {"id": "reading", "title": "Reading streak", "area": "Reading", "summary": "A small daily reading action can be tracked separately from total pages or minutes.", "links": ["feedback"]},
+      {"id": "feedback", "title": "Feedback loop", "area": "Product", "summary": "Capture an action, observe the outcome, and revise the next action using the evidence available.", "links": ["progression", "reading"]}
+    ]
+  }
+}

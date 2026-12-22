@@ -11,6 +11,7 @@
 ## Product and safety decisions
 
 - `demo_data/` is the only input to the public app. Fixture 1 preserves anonymized structure/counts from a real Back session; fixtures 2 and 3 are expressly synthetic. No request accepts a vault path or model prompt.
+- The installed `gym-app` plugin is the complete Personal Vault UI, but its bundled JavaScript calls Obsidian APIs and cannot execute as a standalone web page. The public site recreates its six navigation sections with synthetic demo fixtures. Only Gym's evaluation sandbox calls the Python API; Reading, Chess, Knowledge and Configure are browser-only samples and make no claim to sync private vault data.
 - Six rules: regularity, frequency relative to the actual bro split, subjective fatigue, progression on comparable exercise/load, volume relative to comparable history, and selection/completion. Three output states are evidence, watch, and insufficient data, with a separate direction. No RIR, pain, form, or failure claim from the dropdown.
 - Python owns arithmetic and decisions. Qwen can only rewrite validated findings. The guardrail rejects invented numbers and unsupported terms. Pre-generated model prose is identified by provenance; edited inputs use Python wording unless live LLM is explicitly enabled.
 - Live LLM is disabled by default. When enabled, at most one model call may run; per-IP rate limiting, a short timeout, and deterministic fallback protect the homelab.

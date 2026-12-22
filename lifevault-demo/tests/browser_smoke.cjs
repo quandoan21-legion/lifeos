@@ -34,6 +34,20 @@ async function main() {
   await command('browsingContext.navigate', {context, url:'http://127.0.0.1:8765/', wait:'complete'});
   const initial = await inspect("return [document.querySelectorAll('.tab').length,document.querySelector('#input-set-count').textContent,document.querySelectorAll('.finding').length,document.querySelector('#guard-badge').textContent]");
   assert.deepStrictEqual(initial, [3,'21',6,'PASS']);
+  assert.equal(await inspect("return document.querySelectorAll('[data-nav]').length"),6);
+  await inspect("document.querySelector('[data-nav=\"today\"]').click();return 1");
+  assert.equal(await inspect("return document.querySelector('[data-page=\"today\"]').classList.contains('active')"),true);
+  await inspect("document.querySelector('#today-open-gym').click();return 1");
+  assert.equal(await inspect("return document.querySelector('[data-page=\"gym\"]').classList.contains('active')"),true);
+  await inspect("document.querySelector('[data-nav=\"reading\"]').click();document.querySelector('#reading-log').click();return 1");
+  assert.equal(await inspect("return document.querySelector('#reading-today').textContent"),'30');
+  await inspect("document.querySelector('[data-nav=\"chess\"]').click();document.querySelectorAll('#opening-tabs button')[1].click();return 1");
+  assert.deepStrictEqual(await inspect("return [document.querySelectorAll('#chess-board .square').length,document.querySelector('#chess-moves').textContent.includes('d4')]"),[64,true]);
+  await inspect("document.querySelector('[data-nav=\"knowledge\"]').click();document.querySelectorAll('#knowledge-list button')[1].click();return 1");
+  assert.equal(await inspect("return document.querySelector('#knowledge-title').textContent"),'Rest interval');
+  await inspect("document.querySelector('[data-nav=\"configure\"]').click();document.querySelector('[data-accent=\"blue\"]').click();return 1");
+  assert.equal(await inspect("return document.documentElement.style.getPropertyValue('--lime')"),'#87c8ff');
+  await inspect("document.querySelector('[data-nav=\"gym\"]').click();return 1");
   await inspect("document.querySelectorAll('.tab')[1].click();await new Promise(r=>setTimeout(r,250));return 1");
   const missed = await inspect("return [document.querySelector('#input-set-count').textContent,document.querySelector('.finding .state').textContent]");
   assert.deepStrictEqual(missed, ['2','cần theo dõi']);
@@ -47,7 +61,7 @@ async function main() {
   const offline = await inspect("return [document.querySelectorAll('.tab').length,document.querySelector('#input-set-count').textContent,document.querySelectorAll('.finding').length]");
   assert.deepStrictEqual(offline,[3,'21',6]);
   assert.deepStrictEqual(errors,[]);
-  console.log('Browser smoke: hosted tabs, skip, fatigue edit, six findings, offline file, no console errors');
+  console.log('Browser smoke: six vault tabs, module controls, gym edits, offline file, no console errors');
   await command('session.end');
   ws.close();
 }

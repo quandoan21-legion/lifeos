@@ -16,6 +16,7 @@ from rules import evaluate
 
 ROOT = Path(__file__).resolve().parent
 FIXTURES = {name: json.loads((ROOT / "demo_data" / f"{name}.json").read_text()) for name in ("back", "missed-week", "missing")}
+MODULES = json.loads((ROOT / "demo_data" / "modules.json").read_text())
 LIVE = os.getenv("ENABLE_LIVE_LLM", "false").lower() == "true"
 LOCK = threading.BoundedSemaphore(1)
 LAST_CALL: dict[str, float] = {}
@@ -71,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "app.js":
                 initial = evaluate(FIXTURES["back"])
                 initial["review"] = cached_text(initial)
-                bootstrap = "window.__SCENARIOS__=" + json.dumps(FIXTURES, ensure_ascii=False) + ";window.__INITIAL__=" + json.dumps(initial, ensure_ascii=False) + ";\n"
+                bootstrap = "window.__SCENARIOS__=" + json.dumps(FIXTURES, ensure_ascii=False) + ";window.__MODULES__=" + json.dumps(MODULES, ensure_ascii=False) + ";window.__INITIAL__=" + json.dumps(initial, ensure_ascii=False) + ";\n"
                 content = bootstrap.encode() + content
             self.send_response(200)
             self.send_header("Content-Type", {"index.html":"text/html; charset=utf-8", "app.css":"text/css; charset=utf-8", "app.js":"text/javascript; charset=utf-8"}[path])
