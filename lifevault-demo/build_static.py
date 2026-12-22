@@ -9,8 +9,10 @@ ROOT = Path(__file__).resolve().parent
 html = (ROOT / "index.html").read_text()
 css = (ROOT / "app.css").read_text()
 js = (ROOT / "app.js").read_text()
-cache = cached_text(evaluate(FIXTURES["back"]))
-data = "<script>window.__SCENARIOS__=" + json.dumps(FIXTURES, ensure_ascii=False).replace("<", "\\u003c") + ";window.__CACHE__=" + json.dumps(cache, ensure_ascii=False).replace("<", "\\u003c") + ";</script>"
+initial = evaluate(FIXTURES["back"])
+cache = cached_text(initial)
+initial["review"] = cache
+data = "<script>window.__SCENARIOS__=" + json.dumps(FIXTURES, ensure_ascii=False).replace("<", "\\u003c") + ";window.__CACHE__=" + json.dumps(cache, ensure_ascii=False).replace("<", "\\u003c") + ";window.__INITIAL__=" + json.dumps(initial, ensure_ascii=False).replace("<", "\\u003c") + ";</script>"
 html = html.replace('<link rel="stylesheet" href="/app.css">', "<style>" + css + "</style>")
 html = html.replace('<script src="/app.js"></script>', data + "<script>" + js + "</script>")
 out = ROOT / "dist" / "lifevault-showcase.html"

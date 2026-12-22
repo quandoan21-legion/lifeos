@@ -68,9 +68,14 @@ class Handler(BaseHTTPRequestHandler):
         path = {"/": "index.html", "/app.css": "app.css", "/app.js": "app.js"}.get(self.path)
         if path:
             content = (ROOT / path).read_bytes()
+            if path == "app.js":
+                initial = evaluate(FIXTURES["back"])
+                initial["review"] = cached_text(initial)
+                bootstrap = "window.__SCENARIOS__=" + json.dumps(FIXTURES, ensure_ascii=False) + ";window.__INITIAL__=" + json.dumps(initial, ensure_ascii=False) + ";\n"
+                content = bootstrap.encode() + content
             self.send_response(200)
             self.send_header("Content-Type", {"index.html":"text/html; charset=utf-8", "app.css":"text/css; charset=utf-8", "app.js":"text/javascript; charset=utf-8"}[path])
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; connect-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Length", str(len(content)))
             self.end_headers()

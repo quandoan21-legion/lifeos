@@ -12,7 +12,12 @@
     ],
     "completed_week": 5,
     "history_weeks": 4,
-    "same_day_gap": 7
+    "same_day_gap": 7,
+    "prior_weeks": [
+      5,
+      5,
+      4
+    ]
   },
   "previous": {
     "Wide-Grip Lat Pulldown": [

@@ -29,12 +29,16 @@ def validate(data: dict) -> dict:
                 if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= limit):
                     raise ValueError(f"Invalid {key}")
     schedule = data["schedule"]
-    if set(schedule) != {"planned_week", "rest_days", "completed_week", "history_weeks", "same_day_gap"}:
+    if set(schedule) != {"planned_week", "rest_days", "completed_week", "history_weeks", "same_day_gap", "prior_weeks"}:
         raise ValueError("Invalid schedule")
     for key, limit in (("planned_week", 7), ("completed_week", 14), ("history_weeks", 104), ("same_day_gap", 365)):
         val = schedule[key]
         if val is not None and (type(val) is not int or not 0 <= val <= limit):
             raise ValueError("Invalid schedule number")
+    if not isinstance(schedule["prior_weeks"], list) or len(schedule["prior_weeks"]) > 12 or any(type(n) is not int or not 0 <= n <= 14 for n in schedule["prior_weeks"]):
+        raise ValueError("Invalid prior weeks")
+    if schedule["history_weeks"] != len(schedule["prior_weeks"]) + (schedule["completed_week"] is not None):
+        raise ValueError("Inconsistent history length")
     for name, rows in data["previous"].items():
         if not isinstance(name, str) or len(name) > 70 or not isinstance(rows, list) or len(rows) > 12:
             raise ValueError("Invalid prior sets")
@@ -66,12 +70,19 @@ def evaluate(raw: dict) -> dict:
     schedule = data["schedule"]
     findings = []
     done, planned, weeks = schedule["completed_week"], schedule["planned_week"], schedule["history_weeks"]
-    if done is None or not weeks:
-        findings.append(finding("regularity", STATES[2], "unknown", "No completed-week history was supplied.", "Log more weeks before assessing schedule consistency."))
-    elif done < planned:
-        findings.append(finding("regularity", STATES[1], "watch", f"{done}/{planned} planned sessions logged this week.", "Review the missed training days in the weekly plan."))
+    prior_weeks = schedule["prior_weeks"]
+    if done is None or len(prior_weeks) < 3 or not planned:
+        detail = f"Current week: {done}/{planned} sessions; " if done is not None else ""
+        findings.append(finding("regularity", STATES[2], "unknown", detail + f"only {weeks} week(s) of history, below the 4-week baseline.", "Log more weeks before assessing schedule consistency."))
     else:
-        findings.append(finding("regularity", STATES[0], "positive", f"{done}/{planned} planned sessions logged this week.", "Keep the current schedule."))
+        total = sum(prior_weeks) + done
+        target = planned * weeks
+        ratio = total / target
+        evidence = f"{total}/{target} planned sessions logged across {weeks} weeks; current week {done}/{planned}."
+        if ratio < .8 or done < planned - 1:
+            findings.append(finding("regularity", STATES[1], "watch", evidence, "Review the missed training days in the weekly plan."))
+        else:
+            findings.append(finding("regularity", STATES[0], "positive", evidence, "Keep the current schedule."))
     gap = schedule["same_day_gap"]
     if gap is None:
         findings.append(finding("frequency", STATES[2], "unknown", "No prior same-day interval was supplied.", "Log the next cycle to compare the bro split cadence."))

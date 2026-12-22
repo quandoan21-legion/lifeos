@@ -2,24 +2,26 @@
 
 ## P0 complete
 
-Read-only inventory and architecture: `docs/EVALUATION_AND_PLAN.md`.
+Read-only repo/vault/homelab inventory and architecture: `docs/EVALUATION_AND_PLAN.md`.
 
 ## P1 complete
 
-Isolated anonymized fixtures, deterministic six-criterion Python rules, `/health`, `/api/evaluate`, `/api/llm`, model lock/rate limit/timeout, guardrail, and a real qwen3:1.7b cache. Six unit tests pass. Back fixture: 21 sets, 20 fatigue entries, 6210 kg-reps, one skipped planned exercise. One model sentence failed a semantic guardrail and is replaced with Python wording. Local API smoke test passed; measured idle server RSS 24.3 MiB.
+Isolated fixtures, deterministic six-criterion Python engine, loopback API, guardrail, and a real qwen3:1.7b cache. The final anonymized Back fixture has 21 performed sets, 20 fatigue entries, transformed loads, and 6,210 fixture kg-reps. Qwen's final cached six sentences pass the guardrail.
 
 ## P2 complete
 
-Responsive frontend implemented with actual plugin palette and locally embedded Anton/Barlow font faces. Three scenarios, current/prior set editing, skip toggle, fatigue dropdown, live Python API and an offline rule mirror are implemented. Firefox desktop/mobile screenshots were inspected. JS mirror checks match all three Python fixture outcomes. Static export is 112 KB.
+Vault-inspired responsive UI, editable current/prior sets, skipped exercises, fatigue dropdown, live Python API, and offline rule mirror. Actual plugin font faces are embedded; hosted Content Security Policy permits only those data-URI fonts. Desktop/mobile screenshots were inspected.
 
 ## P3 complete
 
-Prepared a loopback-only user service template, health script, and Tailscale Funnel on/off instructions. Public activation and systemd installation have not been run. Offline HTML rebuilt from the transformed-load fixture.
+Prepared user service template, health check, one-command Tailscale Funnel on/off instructions, and a self-contained 116,048-byte HTML file. Project files are staged separately at `~/lifevault-demo` on homelab. No service was installed or enabled and no public URL was activated.
 
-## Next
+## P4 complete locally
 
-1. Run local and homelab manual smoke tests, security scan, and final RSS checks.
-2. Review the public artifact and source inventory.
-3. Request approval before installing/enabling the new service or exposing Funnel.
+Eight Python tests pass. Offline JS mirror checks pass. Headless Firefox BiDi smoke test clicked scenario tabs, skip, prior reps and fatigue, opened offline HTML, and found no console errors. Homelab manual API smoke passed with `ENABLE_LIVE_LLM=false`; server process measured 24,492 KiB RSS and was stopped. HTML privacy audit passes. Details: `docs/SECURITY_AND_TESTS.md`.
+
+## Awaiting explicit approval
+
+The user's instructions require stopping before modifying systemd or enabling public Funnel. If approved: sync final files to homelab, install/enable only `lifevault-demo.service`, run `/health`, then enable only the demo Funnel and test its HTTPS URL externally. Keep `ENABLE_LIVE_LLM=false` until a separate load test.
 
 Resume: `cd /home/quandoan/lifeos && cat lifevault-demo/HANDOFF.md`
