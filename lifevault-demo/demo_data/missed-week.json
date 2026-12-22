@@ -1,0 +1,6 @@
+{
+  "id":"missed-week","label":"Week off rhythm","origin":"Synthetic fixture","date":"2026-12-22","day":"Back",
+  "schedule":{"planned_week":5,"rest_days":["Wed","Sat"],"completed_week":2,"history_weeks":6,"same_day_gap":15},
+  "previous":{"Seated Cable Row":[{"reps":12,"weight":43},{"reps":12,"weight":43}]},
+  "exercises":[{"name":"Seated Cable Row","muscle":"Upper back","skipped":false,"sets":[{"reps":10,"weight":43,"effort":"very_start"},{"reps":8,"weight":43,"effort":"very_mid"}]},{"name":"Wide-Grip Lat Pulldown","muscle":"Lats","skipped":true,"sets":[{"reps":12,"weight":36,"effort":""}]}]
+}

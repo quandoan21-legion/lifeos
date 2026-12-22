@@ -1,0 +1,6 @@
+{
+  "id":"missing","label":"Missing entries","origin":"Synthetic fixture","date":"2026-12-22","day":"Back",
+  "schedule":{"planned_week":5,"rest_days":["Wed","Sat"],"completed_week":null,"history_weeks":0,"same_day_gap":null},
+  "previous":{},
+  "exercises":[{"name":"Wide-Grip Lat Pulldown","muscle":"Lats","skipped":false,"sets":[{"reps":10,"weight":36,"effort":""},{"reps":null,"weight":36,"effort":""},{"reps":8,"weight":null,"effort":""}]},{"name":"Close-Grip Lat Pulldown","muscle":"Lats","skipped":true,"sets":[{"reps":12,"weight":36,"effort":""}]}]
+}

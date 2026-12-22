@@ -1,0 +1,30 @@
+{
+  "source": "qwen3:1.7b on local CPU Ollama, verified against Python",
+  "generated_at": "2026-12-22T15:18:43.532034+00:00",
+  "items": [
+    {
+      "id": "regularity",
+      "text": "Keep the current schedule with 5/5 planned sessions logged this week."
+    },
+    {
+      "id": "frequency",
+      "text": "Track the cadence of 7 days between same-day sessions in the bro split, with one session per muscle group."
+    },
+    {
+      "id": "intensity",
+      "text": "Record fatigue timing after 20/21 sets, avoiding very-tired selection in the opening third."
+    },
+    {
+      "id": "progression",
+      "text": "Review the changed sets individually before adjusting next-session targets, noting 8 comparable sets at the same load with 3 higher reps and 1 lower reps."
+    },
+    {
+      "id": "volume",
+      "text": "Compare with multiple same-day sessions before changing set count, noting 21 performed sets and 8751 kg-reps recorded, no personal baseline provided for volume judgment."
+    },
+    {
+      "id": "selection",
+      "text": "Review whether the skip of Close-Grip Lat Pulldown repeats, as its reason was not recorded."
+    }
+  ]
+}

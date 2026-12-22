@@ -1,0 +1,14 @@
+{
+  "id": "back", "label": "Back · 22 Dec", "origin": "Anonymized structure from a logged session", "date": "2026-12-22", "day": "Back",
+  "schedule": {"planned_week": 5, "rest_days": ["Wed", "Sat"], "completed_week": 5, "history_weeks": 4, "same_day_gap": 7},
+  "previous": {"Wide-Grip Lat Pulldown": [{"reps": 20, "weight": 36}, {"reps": 20, "weight": 43}, {"reps": 12, "weight": 43}, {"reps": 10, "weight": 50}], "Seated Cable Row": [{"reps": 15, "weight": 36}, {"reps": 12, "weight": 43}, {"reps": 15, "weight": 50}, {"reps": 15, "weight": 57}]},
+  "exercises": [
+    {"name": "Wide-Grip Lat Pulldown", "muscle": "Lats", "skipped": false, "sets": [{"reps":20,"weight":36,"effort":"normal"},{"reps":20,"weight":43,"effort":"tired_mid"},{"reps":15,"weight":43,"effort":"tired_end"},{"reps":12,"weight":50,"effort":"tired_end"}]},
+    {"name": "Close-Grip Lat Pulldown", "muscle": "Lats", "skipped": true, "sets": [{"reps":12,"weight":36,"effort":""},{"reps":10,"weight":43,"effort":""},{"reps":15,"weight":43,"effort":""},{"reps":8,"weight":50,"effort":""}]},
+    {"name": "Seated Cable Row", "muscle": "Upper back", "skipped": false, "sets": [{"reps":15,"weight":36,"effort":"normal"},{"reps":15,"weight":43,"effort":"tired_end"},{"reps":15,"weight":50,"effort":"tired_end"},{"reps":10,"weight":57,"effort":"very_end"}]},
+    {"name": "Machine Row", "muscle": "Upper back", "skipped": false, "sets": [{"reps":15,"weight":25,"effort":"tired_mid"},{"reps":12,"weight":30,"effort":"tired_mid"},{"reps":12,"weight":30,"effort":"tired_mid"},{"reps":6,"weight":36,"effort":"very_end"}]},
+    {"name": "Straight-Arm Pulldown", "muscle": "Lats", "skipped": false, "sets": [{"reps":15,"weight":30,"effort":"tired_mid"},{"reps":10,"weight":30,"effort":"tired_end"},{"reps":10,"weight":36,"effort":"tired_end"}]},
+    {"name": "Barbell Curl", "muscle": "Biceps", "skipped": false, "sets": [{"reps":12,"weight":25,"effort":"tired_end"},{"reps":10,"weight":25,"effort":"tired_mid"},{"reps":6,"weight":25,"effort":"tired_mid"}]},
+    {"name": "Hammer Curl", "muscle": "Biceps", "skipped": false, "sets": [{"reps":10,"weight":10,"effort":"normal"},{"reps":10,"weight":10,"effort":"tired_end"},{"reps":10,"weight":10,"effort":""}]}
+  ]
+}

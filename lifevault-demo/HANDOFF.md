@@ -2,12 +2,20 @@
 
 ## P0 complete
 
-Read-only inventory recorded in `docs/EVALUATION_AND_PLAN.md`. Vault and theme are accessible; no need to request a path. Tailscale 1.104.7 has no active Funnel configuration. Existing services and vault were not changed.
+Read-only inventory and architecture: `docs/EVALUATION_AND_PLAN.md`.
+
+## P1 complete
+
+Isolated anonymized fixtures, deterministic six-criterion Python rules, `/health`, `/api/evaluate`, `/api/llm`, model lock/rate limit/timeout, guardrail, and a real qwen3:1.7b cache. Six unit tests pass. Back fixture: 21 sets, 20 fatigue entries, 8751 kg-reps, one skipped planned exercise. One model sentence failed a semantic guardrail and is replaced with Python wording. Local API smoke test passed; measured idle server RSS 24.3 MiB.
+
+## P2 in progress
+
+Responsive frontend is implemented. Need verify interactions/layout, static export, deploy instructions, and security scan.
 
 ## Next
 
-1. Build isolated fixtures, Python rules/API, guardrail, tests, and real Qwen cache if reachable.
-2. Build and test the responsive UI and offline export.
-3. Prepare deployment instructions, run localhost smoke checks, then request approval before any systemd or Funnel activation.
+1. Finish frontend/interaction checks and offline export.
+2. Add deployment unit, health script, one-command Funnel on/off instructions.
+3. Run P4 checks; then request approval before service/Funnel activation.
 
 Resume: `cd /home/quandoan/lifeos && cat lifevault-demo/HANDOFF.md`
