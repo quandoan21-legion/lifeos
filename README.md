@@ -24,6 +24,46 @@ LifeOS aims to answer questions such as:
 - What activities improve my productivity?
 - What patterns can I discover about myself?
 
+## LifeVault demo (desktop + mobile)
+
+The repository includes a lightweight, responsive Personal Vault demo in
+[`lifevault-demo/`](lifevault-demo/). It is the recommended public-facing
+experience: it works in a normal browser on both desktop and mobile and does
+not stream an entire desktop session.
+
+- Hosted demo: <https://homelab.tail6ff204.ts.net/> (availability depends on the homelab Funnel).
+- Full Obsidian container: available separately for desktop inspection; it is not the mobile-first link.
+- Offline fallback: run `python lifevault-demo/build_static.py` and open the generated `lifevault-demo/dist/lifevault-showcase.html`.
+
+The demo keeps the important product loop visible: edit a workout fixture, run
+the deterministic Python rules, inspect the six evidence states, and review the
+guarded local-model wording. Reading, Chess, and Knowledge are represented as
+separate Personal Vault modules.
+
+### Demo architecture
+
+```mermaid
+flowchart LR
+    A[Obsidian-style Personal Vault UI\nDesktop or mobile browser]
+    B[lifevault-demo/server.py\nstdlib HTTP + JSON API]
+    C[rules.py\nDeterministic six-criterion evaluation]
+    D[guardrail.py\nNumber/claim verification]
+    E[qwen3:1.7b cache\nOptional live Ollama adapter]
+    F[Fixtures + offline HTML\ndemo_data/ and dist/]
+
+    A -->|POST /api/evaluate| B
+    B --> C
+    C --> D
+    D -->|cached wording by default| E
+    B --> F
+    B -->|guarded JSON| A
+```
+
+The responsive web demo and the real Obsidian plugin are intentionally
+different runtimes. The plugin depends on Obsidian's Electron/API surface;
+the browser demo reproduces the user-facing workflow without exposing a raw
+personal vault or an Ollama port.
+
 ---
 
 # Table of Contents
