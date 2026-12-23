@@ -66,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {"status": "ok", "live_llm": LIVE})
         if self.path == "/api/scenarios":
             return self.send_json(200, {"scenarios": FIXTURES})
-        path = {"/": "index.html", "/app.css": "app.css", "/app.js": "app.js"}.get(self.path)
+        path = {"/": "index.html", "/app.css": "app.css", "/app.js": "app.js", "/muscle_map_patch.js": "muscle_map_patch.js"}.get(self.path)
         if path:
             content = (ROOT / path).read_bytes()
             if path == "app.js":
@@ -74,8 +74,10 @@ class Handler(BaseHTTPRequestHandler):
                 initial["review"] = cached_text(initial)
                 bootstrap = "window.__SCENARIOS__=" + json.dumps(FIXTURES, ensure_ascii=False) + ";window.__MODULES__=" + json.dumps(MODULES, ensure_ascii=False) + ";window.__INITIAL__=" + json.dumps(initial, ensure_ascii=False) + ";\n"
                 content = bootstrap.encode() + content
+            if path == "index.html":
+                content = content.replace(b'<script src="/app.js"></script>', b'<script src="/app.js"></script><script src="/muscle_map_patch.js"></script>')
             self.send_response(200)
-            self.send_header("Content-Type", {"index.html":"text/html; charset=utf-8", "app.css":"text/css; charset=utf-8", "app.js":"text/javascript; charset=utf-8"}[path])
+            self.send_header("Content-Type", {"index.html":"text/html; charset=utf-8", "app.css":"text/css; charset=utf-8", "app.js":"text/javascript; charset=utf-8", "muscle_map_patch.js":"text/javascript; charset=utf-8"}[path])
             self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; connect-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Content-Length", str(len(content)))
