@@ -35,7 +35,8 @@ async function main() {
   const initial = await inspect("return [document.querySelectorAll('.tab').length,document.querySelector('#input-set-count').textContent,document.querySelectorAll('.finding').length,document.querySelector('#guard-badge').textContent]");
   assert.deepStrictEqual(initial, [3,'21',6,'PASS']);
   assert.deepStrictEqual(await inspect("return [document.querySelector('#coverage-back').classList.contains('active'),document.querySelector('#coverage-list').textContent.includes('8 sets'),document.querySelector('#muscle-figure [data-view=back]').style.display]"),[true,true,'inline']);
-  assert.equal(await inspect("return document.querySelectorAll('[data-nav]').length"),6);
+  assert.equal(await inspect("return document.querySelector('[data-page=landing]').classList.contains('active')"),true);
+  assert.equal(await inspect("return document.querySelectorAll('[data-nav]').length"),7);
   await inspect("document.querySelector('[data-nav=\"today\"]').click();return 1");
   assert.equal(await inspect("return document.querySelector('[data-page=\"today\"]').classList.contains('active')"),true);
   assert.deepStrictEqual(await inspect("return [document.querySelector('#today-week').children.length,document.querySelector('#today-state').textContent,document.querySelector('#today-done').textContent]"),[7,'REST DAY','2']);
