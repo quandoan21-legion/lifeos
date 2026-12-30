@@ -1,95 +1,44 @@
-# LifeVault responsive demo
+# LifeVault browser demo
 
-This folder contains the browser-first Personal Vault showcase used for the
-public HR link. It is a small Python standard-library server and a plain
-HTML/CSS/JavaScript frontend—no Node build, CDN, database, or public Ollama
-endpoint is required.
+A small Python server for the interactive Personal Vault demo. It uses Python's standard library, plain HTML/CSS/JavaScript, and isolated sample data. You do not need Docker, PostgreSQL, Node, or Ollama to start it.
 
-## What is included
+## Run
 
-- Six Personal Vault modules: Today, Gym, Reading, Chess, Knowledge, Configure.
-- Gym sandbox with three anonymized fixtures and editable sets.
-- Deterministic Python evaluation (`rules.py`) before any model wording.
-- Guardrail verification (`guardrail.py`) for numbers and forbidden claims.
-- Cached `qwen3:1.7b` wording by default; live generation remains opt-in through
-  `ENABLE_LIVE_LLM=true`.
-- Mobile breakpoints for narrow screens and an offline single-file export.
-
-## Run locally
+From the repository root:
 
 ```bash
 cd lifevault-demo
 python3 server.py
 ```
 
-Open <http://127.0.0.1:8765/>. The server binds to loopback by default.
+Open **http://127.0.0.1:8765/**. Stop the server with `Ctrl+C`.
 
-Useful checks:
+To use another port, run `PORT=8766 python3 server.py` and open **http://127.0.0.1:8766/**. The server always binds to `127.0.0.1`.
+
+## Check
+
+In a second terminal, from `lifevault-demo/`:
 
 ```bash
-python3 server.py --dry-run
 curl http://127.0.0.1:8765/health
+python3 server.py --dry-run
 python3 -m unittest discover -s tests -q
 ```
 
-To test live Ollama wording, use a local Ollama instance and explicitly opt in:
+`/health` should return `{"status": "ok", "live_llm": false}` with the default configuration. `--dry-run` checks all three Gym scenarios without opening a port or calling the model.
 
-```bash
-ENABLE_LIVE_LLM=true python3 server.py
-```
-
-The live endpoint is rate-limited, serialized to one request, and falls back to
-Python wording when the model is unavailable. Do not expose port `11434`.
-
-## Build the offline fallback
+## Offline file
 
 ```bash
 python3 build_static.py
 ```
 
-This writes `lifevault-demo/dist/lifevault-showcase.html`, which can be opened without a
-server. It contains the fixtures and frontend logic but cannot call a live
-backend or Ollama.
+Open `dist/lifevault-showcase.html` in a browser. Its interactions run locally in the page; it cannot call the Python server or Ollama. The offline export is independent of the running server.
 
-## Deploy as a user service
+## How the demo works
 
-`deploy/lifevault-demo.service` is a template for a Linux `systemd --user`
-service. Review the paths and bind address before installing it:
+`server.py` serves the page and accepts fixture-shaped edits at `POST /api/evaluate`. `rules.py` calculates metrics and six findings. `guardrail.py` checks model wording against those findings. The default Back case can show a pre-generated, checked `qwen3:1.7b` review; changed inputs use Python wording. Reading, Chess, and Knowledge display sample module data.
 
-```bash
-mkdir -p ~/.config/systemd/user
-cp deploy/lifevault-demo.service ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now lifevault-demo.service
-curl http://127.0.0.1:8765/health
-```
+The optional `POST /api/llm` path stays disabled unless `ENABLE_LIVE_LLM=true` is set and a local Ollama service is available. Leave it disabled for a public demo until its CPU and memory use has been tested. Ollama's port must stay private.
 
-Only expose the frontend through an approved reverse proxy or Tailscale Funnel.
-Keep it loopback-bound; never publish the Python server or Ollama directly to
-the internet.
-
-## Public-link model
-
-Use the responsive web demo as the HR link on both desktop and mobile. The
-LinuxServer Obsidian container is a separate, full desktop runtime: it can be
-useful for a deeper inspection on a laptop, but it streams a desktop session
-and is not the mobile-first experience.
-
-```mermaid
-flowchart TD
-    HR[HR browser\nphone or laptop] --> WEB[Responsive LifeVault demo]
-    WEB --> API[Python rules + guardrails]
-    API --> CACHE[Verified cached wording]
-    LAPTOP[Optional laptop deep dive] --> OBS[Obsidian desktop container]
-    OBS --> VAULT[Sanitized or user-controlled vault]
-```
-
-## Privacy boundary
-
-`demo_data/` is the only data served by this application. Do not point the
-server at a personal Obsidian vault, mount `/home`, or add secrets to fixtures.
-Run the public audit before publishing:
-
-```bash
-python3 tests/audit_public.py
-```
+For a persistent homelab service, see [deploy/README.md](deploy/README.md). The public demo must never read a personal vault or include credentials in `demo_data/`.
